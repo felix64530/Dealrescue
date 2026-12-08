@@ -247,3 +247,80 @@ footer small {
     grid-template-columns: 1fr;
   }
 }
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+}
+
+.home-hero h1 {
+  font-size: clamp(36px, 4.3vw, 62px);
+  text-wrap: balance;
+}
+
+.inventory-example {
+  margin: 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid #d6e6da;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 40px #1a402416;
+}
+
+.inventory-example figcaption {
+  margin-bottom: 12px;
+  color: var(--dark-green);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.inventory-example h2 {
+  margin-bottom: 6px;
+  font-size: clamp(22px, 2.5vw, 31px);
+}
+
+.inventory-example p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.inventory-example ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+}
+
+.inventory-example li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--light);
+}
+
+.inventory-example li span {
+  color: var(--dark-green);
+  font-size: 14px;
+}
+
+.home-product {
+  margin-top: clamp(28px, 5vw, 65px);
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inventory-example {
+    max-width: 590px;
+  }
+}

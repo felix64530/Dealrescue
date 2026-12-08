@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import './App.css';
 
+const interestUrl = 'mailto:contact@dealrescue.ca?subject=Int%C3%A9r%C3%AAt%20pour%20LenderFit';
+
 export default function App() {
   const [page, setPage] = useState(
     window.location.pathname === '/lenderfit' ? 'lenderfit' : 'home'
@@ -35,20 +37,48 @@ export default function App() {
 
       {page === 'home' ? (
         <main>
-          <section className="hero">
-            <div className="eyebrow">SOLUTIONS TECHNOLOGIQUES AUTOMOBILES</div>
-            <h1>
-              Le financement automobile,
-              <span className="green"> repensé.</span>
-            </h1>
-            <p>
-              DealRescue développe des solutions intelligentes pour simplifier
-              les opérations des concessionnaires et optimiser leurs processus
-              de financement.
-            </p>
-            <button className="primary" onClick={() => navigate('lenderfit')}>
-              Découvrir LenderFit →
-            </button>
+          <section className="hero home-hero">
+            <div>
+              <h1>
+                Trouvez plus vite les véhicules qui répondent aux{' '}
+                <span className="green">critères de vos prêteurs.</span>
+              </h1>
+              <p>
+                LenderFit est un outil en développement pour aider les
+                concessionnaires à repérer les véhicules admissibles dans leur
+                inventaire et à comparer les options de financement.
+              </p>
+              <button className="primary" onClick={() => navigate('lenderfit')}>
+                Découvrir LenderFit →
+              </button>
+            </div>
+
+            <figure className="inventory-example">
+              <figcaption>Exemple illustratif</figcaption>
+              <h2>Véhicules compatibles</h2>
+              <p>Critère du prêteur fictif · 80 000 km maximum</p>
+              <ul>
+                <li>
+                  <strong>Honda Civic 2022</strong>
+                  <span>62 000 km · compatible</span>
+                </li>
+                <li>
+                  <strong>Toyota Corolla 2021</strong>
+                  <span>74 000 km · compatible</span>
+                </li>
+              </ul>
+            </figure>
+          </section>
+
+          <section className="product home-product">
+            <div className="product-icon" aria-hidden="true">LF</div>
+            <div>
+              <h2>Vous aimeriez essayer LenderFit ?</h2>
+              <p>Écrivez-nous pour nous parler de vos besoins en concession.</p>
+              <a className="secondary" href={interestUrl}>
+                Manifester mon intérêt →
+              </a>
+            </div>
           </section>
 
           <section className="section">
@@ -61,24 +91,6 @@ export default function App() {
             </p>
           </section>
 
-          <section className="product">
-            <div className="product-icon">LF</div>
-            <div>
-              <div className="eyebrow">NOTRE PREMIÈRE SOLUTION</div>
-              <h2>LenderFit</h2>
-              <p>
-                Un outil en développement conçu pour identifier les véhicules
-                compatibles avec les critères des prêteurs et explorer les
-                structures de financement les plus avantageuses.
-              </p>
-              <button
-                className="secondary"
-                onClick={() => navigate('lenderfit')}
-              >
-                Explorer LenderFit →
-              </button>
-            </div>
-          </section>
         </main>
       ) : (
         <main>
@@ -99,7 +111,7 @@ export default function App() {
             </p>
             <a
               className="primary link-button"
-              href="mailto:contact@dealrescue.ca?subject=Intérêt%20pour%20LenderFit"
+              href={interestUrl}
             >
               Manifester mon intérêt →
             </a>
