@@ -248,14 +248,14 @@ footer small {
   }
 }
 
-.home-hero {
+.lenderfit-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(24px, 5vw, 80px);
 }
 
-.home-hero h1 {
+.lenderfit-hero h1 {
   font-size: clamp(36px, 4.3vw, 62px);
   text-wrap: balance;
 }
@@ -310,13 +310,8 @@ footer small {
   font-size: 14px;
 }
 
-.home-product {
-  margin-top: clamp(28px, 5vw, 65px);
-  margin-bottom: 0;
-}
-
 @media (max-width: 900px) {
-  .home-hero {
+  .lenderfit-hero {
     grid-template-columns: minmax(0, 1fr);
   }
 

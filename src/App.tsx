@@ -37,20 +37,54 @@ export default function App() {
 
       {page === 'home' ? (
         <main>
-          <section className="hero home-hero">
+          <section className="hero">
+            <h1>Des solutions pour simplifier le travail en concession.</h1>
+            <p>
+              DealRescue développe des outils pour les concessionnaires automobiles.
+              Notre mission est de réduire le temps passé sur les tâches répétitives
+              et de rendre l’information plus facile à trouver au quotidien.
+            </p>
+          </section>
+
+          <section className="section">
+            <h2>Partir des besoins du terrain</h2>
+            <p>
+              Quelles recherches ralentissent vos équipes ? Quelles informations
+              faut-il vérifier plusieurs fois dans un même dossier ? Ces questions
+              guident les outils que nous développons.
+            </p>
+          </section>
+
+          <section className="product">
+            <div className="product-icon" aria-hidden="true">LF</div>
             <div>
-              <h1>
-                Trouvez plus vite les véhicules qui répondent aux{' '}
-                <span className="green">critères de vos prêteurs.</span>
-              </h1>
+              <h2>Découvrez LenderFit</h2>
               <p>
-                LenderFit est un outil en développement pour aider les
-                concessionnaires à repérer les véhicules admissibles dans leur
-                inventaire et à comparer les options de financement.
+                Notre premier outil, en développement, est conçu pour aider les équipes de
+                financement à repérer les véhicules qui répondent aux critères
+                des prêteurs.
               </p>
-              <button className="primary" onClick={() => navigate('lenderfit')}>
+              <button className="secondary" onClick={() => navigate('lenderfit')}>
                 Découvrir LenderFit →
               </button>
+            </div>
+          </section>
+        </main>
+      ) : (
+        <main>
+          <section className="hero lenderfit-hero">
+            <div>
+              <div className="eyebrow">LENDERFIT · EN DÉVELOPPEMENT</div>
+              <h1>Trouvez les véhicules qui répondent aux critères de vos prêteurs.</h1>
+              <p>
+                LenderFit est conçu pour aider les équipes de financement en
+                concession à croiser les critères des prêteurs avec leur inventaire.
+                Le but est de repérer plus vite les véhicules à considérer et
+                de comparer les options de financement pour un dossier.
+              </p>
+              <a className="primary" href={interestUrl}>
+                Manifester mon intérêt →
+              </a>
             </div>
 
             <figure className="inventory-example">
@@ -70,56 +104,9 @@ export default function App() {
             </figure>
           </section>
 
-          <section className="product home-product">
-            <div className="product-icon" aria-hidden="true">LF</div>
-            <div>
-              <h2>Vous aimeriez essayer LenderFit ?</h2>
-              <p>Écrivez-nous pour nous parler de vos besoins en concession.</p>
-              <a className="secondary" href={interestUrl}>
-                Manifester mon intérêt →
-              </a>
-            </div>
-          </section>
-
-          <section className="section">
-            <div className="eyebrow">NOTRE MISSION</div>
-            <h2>La technologie au service des concessionnaires.</h2>
-            <p>
-              Nous croyons que les professionnels du financement automobile
-              devraient consacrer moins de temps aux recherches répétitives et
-              davantage de temps à trouver les meilleures solutions.
-            </p>
-          </section>
-
-        </main>
-      ) : (
-        <main>
-          <section className="hero">
-            <div className="eyebrow">UNE SOLUTION DEALRESCUE</div>
-            <div className="product-icon">LF</div>
-            <h1>
-              Le bon véhicule.
-              <br />
-              Le bon prêteur.
-              <br />
-              <span className="green">La bonne structure.</span>
-            </h1>
-            <p>
-              LenderFit est une solution indépendante en développement qui vise
-              à transformer la recherche de véhicules admissibles en un
-              processus rapide, intelligent et rentable.
-            </p>
-            <a
-              className="primary link-button"
-              href={interestUrl}
-            >
-              Manifester mon intérêt →
-            </a>
-          </section>
-
           <section className="section">
             <div className="eyebrow">COMMENT ÇA FONCTIONNERA</div>
-            <h2>De l'approbation au bon véhicule.</h2>
+            <h2>Des critères du prêteur aux véhicules à considérer</h2>
             <div className="features">
               {[
                 [
@@ -129,8 +116,8 @@ export default function App() {
                 ],
                 [
                   '02',
-                  'Recherche intelligente',
-                  'Identification des véhicules prometteurs dans l’inventaire du concessionnaire.',
+                  'Recherche dans l’inventaire',
+                  'Repérage des véhicules qui correspondent aux critères, comme le kilométrage maximal.',
                 ],
                 [
                   '03',
