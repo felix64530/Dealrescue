@@ -3,8 +3,8 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  color: #142620;
-  background: #fbfcf9;
+  color: var(--ink);
+  background: var(--surface);
 }
 
 * {
@@ -20,6 +20,6 @@ a {
 }
 
 a:focus-visible {
-  outline: 3px solid #249261;
+  outline: 3px solid var(--green);
   outline-offset: 5px;
 }

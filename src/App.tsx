@@ -7,7 +7,7 @@ const interestUrl = `${contactUrl}?subject=${encodeURIComponent('Intérêt pour 
 const lenderFitSteps = [
   {
     title: 'Rassembler les critères',
-    description: 'Consultez les conditions du prêteur qui concernent le véhicule, comme l’année modèle et le kilométrage maximal.',
+    description: 'Relevez le taux, le versement maximal et les conditions qui s’appliquent au véhicule.',
   },
   {
     title: 'Cibler les bons véhicules',
@@ -15,7 +15,7 @@ const lenderFitSteps = [
   },
   {
     title: 'Comparer les structures',
-    description: 'Examinez les montants finançables et les options à valider pour les véhicules retenus dans le dossier.',
+    description: 'Estimez le versement des véhicules retenus et comparez les options à valider pour le dossier.',
   },
 ];
 
@@ -94,7 +94,7 @@ function Home() {
               LenderFit rapproche les conditions des prêteurs et votre inventaire
               pour vous aider à cibler les véhicules à examiner.
             </p>
-            <a className="button button-light" href="/lenderfit">
+            <a className="button button-outline" href="/lenderfit">
               Découvrir LenderFit <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -109,24 +109,47 @@ function InventoryExample() {
     <figure className="inventory-example">
       <figcaption>
         <span className="example-label">Exemple illustratif</span>
-        <h2>Véhicules à examiner</h2>
+        <h2>Un véhicule dans le budget</h2>
       </figcaption>
-      <dl className="example-criterion">
-        <dt>Critère du prêteur fictif</dt>
-        <dd>80&nbsp;000 km maximum</dd>
-      </dl>
-      <ul className="inventory-results">
-        <li>
-          <div><strong>Honda Civic 2022</strong><span>62&nbsp;000 km</span></div>
-          <span className="match">Critère respecté</span>
-        </li>
-        <li>
-          <div><strong>Toyota Corolla 2021</strong><span>74&nbsp;000 km</span></div>
-          <span className="match">Critère respecté</span>
-        </li>
-      </ul>
+
+      <div className="example-criteria">
+        <h3>Critères du prêteur fictif</h3>
+        <dl className="example-details">
+          <div>
+            <dt>Taux annuel</dt>
+            <dd>18,49&nbsp;%</dd>
+          </div>
+          <div>
+            <dt>Versement maximal</dt>
+            <dd>560&nbsp;$ / mois</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div className="example-vehicle">
+        <h3>Honda Civic 2022</h3>
+        <dl className="example-details">
+          <div>
+            <dt>Prix affiché</dt>
+            <dd>18&nbsp;499&nbsp;$</dd>
+          </div>
+          <div>
+            <dt>Kilométrage</dt>
+            <dd>83&nbsp;763 km</dd>
+          </div>
+        </dl>
+        <div className="example-result">
+          <div>
+            <span>Versement estimé</span>
+            <strong>548,16&nbsp;$ / mois</strong>
+          </div>
+          <span className="match">Sous le maximum</span>
+        </div>
+      </div>
+
       <p className="example-note">
-        Il reste à vérifier les autres conditions du prêteur pour le dossier.
+        Calcul sur 48 mois, sans mise de fonds, avant taxes et frais.
+        Les autres conditions du prêteur restent à vérifier.
       </p>
     </figure>
   );
@@ -147,7 +170,7 @@ function LenderFit() {
               pour un dossier.
             </p>
             <div className="actions">
-              <a className="button button-light" href={interestUrl}>
+              <a className="button button-primary" href={interestUrl}>
                 Échanger sur LenderFit
               </a>
             </div>
